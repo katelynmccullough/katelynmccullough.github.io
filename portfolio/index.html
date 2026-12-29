@@ -1,91 +1,180 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Katelyn McCullough</title>
-<meta name="claude:search" content="Personal portfolio website for a data science student. Shows a portrait, featured projects with small charts, work experience, skills, leadership and contact links, in cherry red, blush and white with serif headings. Also: online resume, CV site, developer portfolio.">
-<meta name="description" content="Data science student at Florida Polytechnic University. Projects in Python, SQL and R, and business tools built at Publix.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600&display=swap">
+<meta name="claude:search" content="Immersive scrolling portfolio for a data science student. A 3D cloud of points reshapes into a storm, a globe, a tile grid and more as you scroll, with buttons that change the data shown. Dark background, very large type, a bright yellow-green section. Also: interactive 3D portfolio, WebGL particle site, personal website.">
+<meta name="description" content="Data science student at Florida Polytechnic University. Models, databases and apps in Python, SQL and R.">
 <style>
-:root{--red:#a91939;--deep:#83122d;--blush:#f6e5e8;--ink:#271b20;--soft:#66535a;--line:#dcb4bf}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,5vw,46px);margin-bottom:32px}h3{font-size:clamp(25px,3.4vw,33px)}p{margin:0;max-width:62ch}
-a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.band{padding:clamp(48px,7vw,88px) max(20px,calc((100vw - 1160px)/2))}.blush{background:var(--blush)}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 22px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid currentColor}
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:#06060a}
+body{margin:0;color-scheme:dark;background:#06060a;color:#fff;font:400 18px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}
+h1,h2,.huge{font-weight:900;font-stretch:125%;line-height:.92;letter-spacing:-.025em;text-transform:uppercase}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border-radius:99px;font:600 16px/1.2 Archivo,system-ui,sans-serif;text-decoration:none;border:1.5px solid #fff;background:none;color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.pill:hover,.pill[aria-pressed=true]{background:#fff;color:#08080c}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
 
 <style>
-.hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:min(700px,94vh)}
-.hero>div{display:flex;flex-direction:column;padding:22px 40px 48px max(20px,calc((100vw - 1160px)/2))}
-.hero nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:auto}.hero nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}.hero nav a:hover{text-decoration:underline}
-h1{font-size:clamp(44px,7.2vw,84px);line-height:1;margin:48px 0 20px}.hero p{font-size:19px;max-width:40ch}
-.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.fill{background:#fff;color:var(--red);border-color:#fff}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
-@media(max-width:640px){.hero{grid-template-columns:1fr}.hero>div{padding:12px 20px 36px}h1{margin-top:28px}.hero img{height:112vw;max-height:520px;order:-1;object-position:50% 40%}}
+.nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px clamp(16px,3vw,44px);mix-blend-mode:difference;color:#fff}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;font-weight:600;font-size:16px}.nav>a{font-weight:900;font-stretch:125%;font-size:20px;padding-left:0}.nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero{min-height:100vh;min-height:100svh;padding:84px clamp(16px,3vw,44px) 28px;display:flex;flex-direction:column;justify-content:space-between}
+h1 span{display:block;white-space:nowrap;width:max-content;font-size:10.4vw;line-height:.86}
+.hero div{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-end}.hero p{font-size:clamp(20px,2.3vw,30px);line-height:1.25;font-weight:500;max-width:24ch}
 </style>
-<header class="hero"><div>
-<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<h1>Katelyn McCullough</h1>
-<p>Data science student at Florida Polytechnic University. I build models, data tools and the apps people use them in. I’m looking for a summer 2027 internship.</p>
-<div class="go"><a class="btn fill" href="#projects">See my projects</a><a class="btn" href="Katelyn_McCullough_Resume.pdf">Résumé (PDF)</a></div>
-</div><img src="headshot.jpg" alt="Portrait of Katelyn McCullough in a dark blazer" width="900" height="1120"></header>
+<nav class="nav" aria-label="Main"><a href="#top" aria-label="Katelyn McCullough, back to top">KM</a><span><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></span></nav>
+<main>
+<header class="hero" id="top" data-s="0"><h1 aria-label="Katelyn McCullough"><span aria-hidden="true">Katelyn</span><span aria-hidden="true" style="text-transform:none">McCULLOUGH</span></h1>
+<div><p>I make data do things. Models, databases and apps people actually use.</p><a class="pill" href="#work">See the work</a></div></header>
 
 <style>
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:center;padding:40px 0;border-top:1px solid var(--line)}
-.proj p{margin:14px 0}.tech{color:var(--red);font-weight:500;font-size:15px}.proj a{color:var(--red);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
-figure{margin:0;background:var(--blush);padding:clamp(20px,3vw,32px);border-radius:6px}figcaption{font-size:15px;color:var(--soft);margin-top:16px}
-.big{font:600 clamp(40px,6vw,60px)/1 "Playfair Display",Georgia,serif;color:var(--red);display:block}
-.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-top:20px}.dots i{aspect-ratio:1;border-radius:50%;border:2px solid var(--red)}.dots .on{background:var(--red)}
-.bar{margin:0 0 14px}.bar span{display:flex;justify-content:space-between;gap:12px;font-size:15px}.bar i{display:block;height:20px;background:var(--red);margin-top:4px;min-width:2px}
-.step{display:grid;gap:8px;margin:0;padding:0;list-style:none}.step li{background:#fff;padding:12px 16px;border-radius:4px}.step b{display:block;color:var(--red)}
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;border-top:1px solid var(--line);padding-top:40px}.more h3{font-size:25px}.more p{margin:10px 0}.more a{color:var(--red);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:760px){.proj,.more{grid-template-columns:1fr}}
+.ch{height:185vh}.ch>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding:72px clamp(16px,3vw,44px) 28px}
+.ch h2{font-size:clamp(40px,5.7vw,104px);max-width:9.5em}.ch p{max-width:40ch;font-size:clamp(17px,1.5vw,21px)}
+.ch small{font-size:16px;font-weight:600;color:var(--a)}.row{display:flex;flex-wrap:wrap;gap:10px}
+.read{font-variant-numeric:tabular-nums;font-weight:600;min-height:1.5em;color:var(--a)}
+.ch .go{font-weight:700;text-underline-offset:6px;display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:900px){.ch>div>*{max-width:56vw}.ch p{max-width:min(40ch,34vw)}.ch .row{max-width:42vw}}
+@media(max-width:899px){.ch>div{justify-content:flex-end;gap:13px}.ch>div::before{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,var(--b) 42%);z-index:-1}}
 </style>
-<main><section class="band" id="projects"><h2>Projects</h2>
+<section class="ch" id="work" data-s="1" style="--a:#ffe45c;--b:#02171cdd"><div><small>ASTRA</small><h2>23 sites. One storm. Not enough aircraft.</h2>
+<p>AI finds the hospitals, bridges and services to check after a hurricane. Optimization decides which aircraft goes where. Built for Florida Poly’s AI Hackathon.</p>
+<div class="row" id="fleet"><button class="pill" aria-pressed="true" data-v="11">Current fleet</button><button class="pill" aria-pressed="false" data-v="23">Add 4 aircraft</button></div>
+<p class="read" id="fleetR" aria-live="polite">11 of 23 sites covered</p>
+<a class="go" href="https://github.com/katelynmccullough/astra">Python, SciPy, Gemini, Google Cloud. See the code</a></div></section>
 
-<article class="proj"><div><h3>ASTRA: planning checks after a hurricane</h3>
-<p>After a storm, there are more hospitals, bridges and services to check than aircraft to check them. ASTRA uses Gemini to find public sites and keep the source for each, then optimization to compare ways of assigning a limited fleet.</p>
-<p>I built it for Florida Poly’s AI Hackathon and deployed it on Google Cloud Run. It is a research simulation, not operational guidance.</p>
-<p class="tech">Python, SciPy, Gemini, Google Cloud</p><a href="https://github.com/katelynmccullough/astra">View ASTRA on GitHub</a></div>
-<figure><span class="big">11 of 23</span>sites covered by the example fleet<div class="dots" id="dots" aria-hidden="true"></div><figcaption>One recorded Hurricane Milton replay. The model estimated 4 more aircraft to cover all 23.</figcaption></figure></article>
+<section class="ch" data-s="2" style="--a:#ffd873;--b:#190508dd"><div><small>Global Terrorism Database models</small><h2>88% accurate. Totally useless.</h2>
+<p>The first model scored 88% by never finding the rare cases. So I balanced the classes and compared four models. Tap one to see what it catches.</p>
+<div class="row" id="models"><button class="pill" aria-pressed="true" data-v="0">Logistic</button><button class="pill" aria-pressed="false" data-v="10.5">Random forest</button><button class="pill" aria-pressed="false" data-v="42.1">Balanced forest</button><button class="pill" aria-pressed="false" data-v="65.9">Weighted XGBoost</button></div>
+<p class="read" id="modelsR" aria-live="polite">Finds 0% of rare cases</p>
+<a class="go" href="https://github.com/katelynmccullough/global-terrorism-data-analysis">R, 200,000+ records. See the analysis</a></div></section>
 
-<article class="proj"><div><h3>When 88% accuracy means nothing</h3>
-<p>I compared four models on 200,000+ records from the Global Terrorism Database. Logistic regression scored 88% accuracy without finding a single case of the rarer outcome.</p>
-<p>Balancing the classes made the models far more useful, at the cost of overall accuracy and more false alarms.</p>
-<p class="tech">R, XGBoost, random forest</p><a href="https://github.com/katelynmccullough/global-terrorism-data-analysis">View the analysis on GitHub</a></div>
-<figure><div id="bars"></div><figcaption>Share of the rarer outcome (unsuccessful attacks) each model found in the test data.</figcaption></figure></article>
+<section class="ch" data-s="3" style="--a:#9dff7a;--b:#04160bdd"><div><small>Riskle</small><h2>Fake coins. Real database.</h2>
+<p>Predict your Wordle, challenge your friends, watch it settle. A Chrome extension and web app, with every coin tracked in a PostgreSQL ledger.</p>
+<a class="go" href="https://github.com/katelynmccullough/riskle">SQL, TypeScript, Next.js. See the code</a></div></section>
 
-<article class="proj"><div><h3>Riskle: a prediction game for Wordle</h3>
-<p>Friends use fictional coins to predict how their Wordle will go. It runs as a Chrome side panel with a web dashboard for leagues and history.</p>
-<p>The core of it is the database: every coin movement is recorded in a ledger, and players can only see their own leagues.</p>
-<p class="tech">SQL, PostgreSQL, TypeScript, Next.js</p><a href="https://github.com/katelynmccullough/riskle">View Riskle on GitHub</a></div>
-<figure><ol class="step"><li><b>Predict</b>The server sets the odds and holds the coins</li><li><b>Play</b>The extension reads progress, not guesses</li><li><b>Settle</b>PostgreSQL updates the ledger in one transaction</li></ol></figure></article>
+<section class="ch" data-s="4" style="--a:#ff9be6;--b:#10061ddd"><div><small>Constructing “You”</small><h2>Same story. Three writers.</h2>
+<p>Human, ChatGPT, Gemini. I built a text-analysis pipeline to compare how each one writes “you” across 73,217 words. Early results, honest limits.</p>
+<a class="go" href="https://github.com/katelynmccullough/constructing-you">Python, pandas, NLP. See the research</a></div></section>
 
-<div class="more"><article><h3>Constructing “You”</h3><p>How do people, ChatGPT and Gemini describe the reader when they continue the same story? A Python text-analysis pipeline covering 30 chapters and 73,217 words. The results are exploratory.</p><p class="tech">Python, pandas, NLP</p><a href="https://github.com/katelynmccullough/constructing-you">View on GitHub</a></article>
-<article><h3>State sponsorship and lethality</h3><p>An econometric study of 395 organizations. A strong raw association was no longer statistically significant after adjusting for how the organizations differ.</p><p class="tech">R, regression, matching</p><a href="https://github.com/katelynmccullough/state-sponsorship-terrorism-lethality">View on GitHub</a></article></div>
-</section>
+<section class="ch" data-s="5" style="--a:#ffc06b;--b:#0b0f18dd"><div><small>State sponsorship study</small><h2>Now you see it. Now you don’t.</h2>
+<p>State-sponsored groups looked deadlier. Then I adjusted for how 395 organizations differ, and the gap was no longer significant.</p>
+<div class="row" id="adj"><button class="pill" aria-pressed="true" data-v="1.645">Raw data</button><button class="pill" aria-pressed="false" data-v="0.089">Adjusted</button></div>
+<p class="read" id="adjR" aria-live="polite">Coefficient 1.645, p &lt; 0.001</p>
+<a class="go" href="https://github.com/katelynmccullough/state-sponsorship-terrorism-lethality">R, econometrics, matching. See the study</a></div></section>
+
+<section class="ch" data-s="6" style="--a:#9db8ff;--b:#050a24dd"><div><small>Publix, May 2026 to now</small><h2>Hundreds of stores. One app.</h2>
+<p>I built the Power Apps tool that puts remodel data in one place, Power BI dashboards that automate executive reports, and a workflow I was picked to demo to the President of Publix.</p>
+<p class="read">Intern, then kept on year-round</p></div></section>
 
 <style>
-.jobs{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px 64px}.jobs dl{margin:0}.jobs dt{font-weight:700;font-size:19px}.jobs dd{margin:4px 0 24px;max-width:62ch}.when{color:var(--soft);margin-top:8px}
-@media(max-width:760px){.jobs{grid-template-columns:1fr}}
+.flood{background:#d8ff3e;color:#0a0a0a}.flood section{padding:clamp(80px,11vw,150px) clamp(16px,3vw,44px)}
+.list a{display:block;text-decoration:none;font-size:clamp(38px,9vw,146px);font-stretch:62%;transition:font-stretch .45s cubic-bezier(.2,.8,.2,1);border-top:3px solid;padding:.1em 0 .13em;line-height:1;white-space:nowrap;overflow:hidden}
+.list li:last-child a{border-bottom:3px solid}.list a:hover,.list a:focus-visible,.list a.on{font-stretch:var(--w,125%)}
+@media(max-width:899px){.list a{font-size:9vw;padding:.28em 0 .3em}#models{display:grid;grid-template-columns:repeat(2,auto)}#models .pill{padding:6px 14px;font-size:15px}}
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:40px clamp(28px,4vw,72px);padding-top:0!important}
+.about img{width:min(200px,50vw);height:auto;border-radius:18px;display:block;margin-bottom:22px}.about .lead{font-size:clamp(24px,2.7vw,40px);line-height:1.15;font-weight:600;max-width:20em}
+.about h3{font-size:22px;font-weight:800;margin-bottom:10px}.about li{padding:9px 0;border-top:1.5px solid}.about ul+h3{margin-top:32px}.about b{display:block}
+@media(max-width:899px){.about{grid-template-columns:1fr}}
 </style>
-<section class="band blush" id="experience"><h2>Experience</h2><div class="jobs"><div><h3>Publix Super Markets</h3><p class="when">Facilities Technical Specialist, Student<br>August 2026 to present</p><p class="when">Facilities Technical Specialist Intern<br>May to July 2026</p><p class="when">With Publix since July 2023, starting in stores</p></div>
-<dl><dt>Store remodel and project reference tool</dt><dd>A Power Apps tool that brings remodel and project data for hundreds of stores into one searchable place, using Dataverse, SharePoint and Excel.</dd>
-<dt>Automated reporting</dt><dd>Power BI dashboards that automate executive reporting on the remodel pipeline and survey results.</dd>
-<dt>Workflow automation</dt><dd>Replaced a Smartsheet process with automated approvals, permissions and notifications. I was selected to demonstrate it to the President of Publix.</dd></dl></div></section>
+<div class="flood"><section aria-label="All projects"><ul class="list huge" id="list"><li><a href="https://github.com/katelynmccullough/astra">Astra</a></li><li><a href="https://github.com/katelynmccullough/riskle">Riskle</a></li><li><a style="--w:84%" href="https://github.com/katelynmccullough/constructing-you">Constructing You</a></li><li><a href="https://github.com/katelynmccullough/global-terrorism-data-analysis">Rare events</a></li><li><a href="https://github.com/katelynmccullough/state-sponsorship-terrorism-lethality">395 groups</a></li><li><a style="--w:104%" href="https://katelynmccullough.github.io/katelyncodes/">Katelyn Codes</a></li></ul></section>
+<section class="about" id="about"><div><img src="headshot.jpg" alt="Katelyn McCullough" width="520" height="647"><p class="lead">I’m Katelyn, a data science student at Florida Poly. I build models, test them hard and turn them into tools people can use.</p></div>
+<div><h3>Studying</h3><ul><li><b>B.S. Data Science</b>Florida Polytechnic University, May 2028</li><li><b>A.S. Accounting Technology</b>Polk State College, December 2026</li></ul><h3>Leading</h3><ul><li><b>Girls Who Code</b>Founding President</li><li><b>Debate Club, Florida Poly</b>Founding President</li><li><b>Civil Air Patrol</b>Cadet Commander, 2023</li></ul></div>
+<div><h3>Building with</h3><ul><li>Python, R, SQL</li><li>TypeScript, JavaScript, C, C++, Java</li><li>Power BI, Power Apps, Power Automate</li><li>Dataverse, SharePoint</li><li>Machine learning, econometrics, optimization</li></ul></div></section></div></main>
 
-<style>.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}.cols h3{font-size:24px;margin-bottom:12px}.cols p+p{margin-top:10px}@media(max-width:760px){.cols{grid-template-columns:1fr}}</style>
-<section class="band" id="about"><h2>About</h2><div class="cols">
-<div><h3>Education</h3><p><b>Florida Polytechnic University</b><br>B.S. Data Science, May 2028</p><p><b>Polk State College</b><br>A.S. Accounting Technology, December 2026</p></div>
-<div><h3>Skills</h3><p><b>Languages:</b> Python, R, SQL, TypeScript, JavaScript, C, C++, Java</p><p><b>Business tools:</b> Power BI, Power Apps, Power Automate, Dataverse, SharePoint</p><p><b>Methods:</b> machine learning, econometrics, optimization</p></div>
-<div><h3>Leadership</h3><p><b>Girls Who Code</b><br>Founding President, since fall 2026</p><p><b>Debate Club, Florida Poly</b><br>Founding President, since fall 2026</p><p><b>Civil Air Patrol</b><br>Cadet Commander, 2023</p></div></div></section></main>
+<style>
+footer{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;gap:24px;padding:90px clamp(16px,3vw,44px) 36px}footer h2{font-size:clamp(44px,9.4vw,152px)}
+footer .mail{font-size:clamp(18px,2.4vw,32px);font-weight:600;text-underline-offset:7px;overflow-wrap:anywhere}
+</style>
+<footer id="contact" data-s="7"><h2>Hire me for summer 2027</h2><a class="mail" href="mailto:mcculloughkatelyn09@gmail.com">mcculloughkatelyn09@gmail.com</a><div class="row"><a class="pill" href="Katelyn_McCullough_Resume.pdf">Résumé</a><a class="pill" href="https://www.linkedin.com/in/katelynmccullough09">LinkedIn</a><a class="pill" href="https://github.com/katelynmccullough">GitHub</a></div></footer>
 
-<style>footer{background:var(--deep);color:#fff}footer p{font-size:19px;margin-bottom:24px}footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 32px}footer li a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;overflow-wrap:anywhere}</style>
-<footer class="band" id="contact"><h2 style="margin-bottom:14px">Get in touch</h2><p>I’m open to internships in data science, analytics and business intelligence.</p><ul><li><a href="mailto:mcculloughkatelyn09@gmail.com">mcculloughkatelyn09@gmail.com</a></li><li><a href="https://www.linkedin.com/in/katelynmccullough09">LinkedIn</a></li><li><a href="https://github.com/katelynmccullough">GitHub</a></li><li><a href="https://katelynmccullough.github.io/katelyncodes/">Katelyn Codes</a></li></ul></footer>
 <script>{
-document.getElementById('dots').innerHTML=Array.from({length:23},(_,i)=>`<i class="${i<11?'on':''}"></i>`).join('');
-document.getElementById('bars').innerHTML=[['Logistic regression',0],['Random forest',10.5],['Balanced random forest',42.1],['Class-weighted XGBoost',65.9]].map(([n,v])=>`<div class="bar"><span>${n}<b>${v}%</b></span><i style="width:${v}%"></i></div>`).join('');
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Fit each line of the name to the full width
+const fit=()=>{const w=$('h1').clientWidth;$$('h1 span').forEach(s=>{s.style.fontSize='100px';s.style.fontSize=Math.min(100*w/s.getBoundingClientRect().width*.995,innerHeight*.36)+'px'})};
+fit();document.fonts?.ready.then(fit);
+// Controls: lit = share of highlighted points shown, gap = distance between the two groups
+const lit=[1,11/23,0,1,1,1,1,1],litNow=[...lit];let gap=1.645,gapNow=1.645;
+const pick=(id,fn)=>$$(`#${id} button`).forEach(b=>b.onclick=()=>{$$(`#${id} button`).forEach(o=>o.setAttribute('aria-pressed',o===b));$(`#${id}R`).textContent=fn(+b.dataset.v);kick()});
+pick('fleet',v=>{lit[1]=v/23;return v===23?'23 of 23 sites covered in the model':'11 of 23 sites covered'});
+pick('models',v=>{lit[2]=v/100;return `Finds ${v}% of rare cases`});
+pick('adj',v=>{gap=v;return v>1?'Coefficient 1.645, p < 0.001':'Coefficient 0.089, p = 0.805'});
+// On touch screens, the project name nearest the middle stretches
+const items=$$('#list a'),touch=matchMedia('(hover:none)').matches;
+
+// Point cloud shapes. Each point is x, y, z and a rank (0 = ordinary, above 0 = highlighted)
+const small=innerWidth<900,N=small?15000:32000,R=Math.random,T=Math.PI*2,G=()=>(R()+R()+R()+R()-2)*.9;
+const make=f=>{const a=new Float32Array(N*4);for(let i=0;i<N;i++)a.set(f(i,i/N),i*4);return a};
+const hill=(x,z)=>Math.sin(x*.75)*.34+Math.sin(z*.6+x*.4)*.42+Math.sin(x*1.9-z*.9)*.13;
+const sites=Array.from({length:23},(_,i)=>{const r=.75+1.5*((i*7)%23)/23,t=i*2.4;return[Math.cos(t)*r,Math.sin(t)*r]});
+const edge=(x,y,z,w,h,d)=>{const k=R()*3|0,s=()=>R()<.5?-1:1,u=R()*2-1;return k?k>1?[x+s()*w,y+(u+1)*h,z+s()*d]:[x+s()*w,y+(R()<.5?0:2*h),z+u*d]:[x+u*w,y+(R()<.5?0:2*h),z+s()*d]};
+const word=t=>{const c=document.createElement('canvas');c.width=420;c.height=200;const g=c.getContext('2d',{willReadFrequently:true});g.font='900 190px Archivo,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,210,108);const d=g.getImageData(0,0,420,200).data,p=[];for(let i=0;i<84000;i++)if(d[i*4+3]>128)p.push([(i%420-210)/85,(100-(i/420|0))/85]);return p};
+const hi=word('HI!');
+const shapes=[
+ make(()=>{let x=(R()-.5)*22,z=3-R()*19;R()<.5?x=Math.round(x*2.2)/2.2:z=Math.round(z*2.2)/2.2;return[x,-1.55+hill(x,z),z,R()<.05?R():0]}),
+ make((i,u)=>{if(u<.2){const k=i%23,[x,y]=sites[k],t=R()*T,r=R()<.6?.1:.1*Math.sqrt(R());return[x+Math.cos(t)*r,y+Math.sin(t)*r,.35+R()*.03,(k+.5)/23]}
+  const arm=i%4,r=.25+2.5*Math.pow(R(),.75),t=arm*T/4+Math.log(r+.2)*2.6+G()*.28;return[Math.cos(t)*r,Math.sin(t)*r,G()*.16-.35/(r+.4),0]}),
+ make((i,u)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.399963,k=2+G()*.03;return[Math.cos(t)*r*k,y*k,Math.sin(t)*r*k,R()<.1165?R()*.999+.001:0]}),
+ make(i=>{const c=i%5,r=(i/5|0)%6,hit=(c*3+r*5+2)%7<r+1,f=R()<.45;let x=R()-.5,y=R()-.5;if(f)R()<.5?x=Math.sign(x)*.5:y=Math.sign(y)*.5;return[(c-2)*.74+x*.62,(2.5-r)*.74+y*.62,(R()-.5)*.14,hit?(r+1)/6:0]}),
+ make(i=>{const k=i%3-1,x=(R()-.5)*5.4,t=x*1.5+k*2.1,w=G()*.2;return[x,Math.sin(t)*.55+k*.95+w*Math.cos(t*2),Math.cos(t)*.6+w,k===0?.5:0]}),
+ make((i,u)=>u<.32?[G()*.62,G()*.62,G()*.62,.5]:[G()*.95-.3,G()*.95,G()*.95,0]),
+ make(i=>{const k=i%49,x=(k%7-3)*.74,z=((k/7|0)-3)*.74,m=k===24;return[...edge(x,-1,z,m?.27:.22,m?1.15:.12+((k*37)%11)/26,m?.27:.22),m?.5:0]}),
+ make(()=>{const p=hi[R()*hi.length|0];return[p[0]+R()/85,p[1],(R()-.5)*.5,R()<.12?R():0]})];
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
+const pal=[['#06060a','#7d6bff','#ffffff'],['#02171c','#2fc3d6','#ffe45c'],['#190508','#a03a4a','#ffe08a'],['#04160b','#3b9a62','#9dff7a'],['#10061d','#a26bff','#ff9be6'],['#0b0f18','#7f90b5','#ffb350'],['#050a24','#4b78ff','#ffffff'],['#06060a','#d8ff3e','#ffffff']].map(p=>p.map(hex));
+// [tilt, spin per second, sway, scale]
+const pose=[[0,0,.04,1],[-.95,0,.12,.95],[.25,.12,0,1],[-.1,0,.42,.92],[.1,0,.3,1],[.1,0,.12,1],[.5,.09,0,.98],[0,0,.32,1]];
+
+const gl=$('#gl').getContext('webgl',{alpha:true,antialias:false,powerPreference:'high-performance'});
+let kick=()=>{};
+const secs=$$('[data-s]');
+const where=()=>{const h=innerHeight;let s=0;for(let i=1;i<secs.length;i++){const t=1-secs[i].getBoundingClientRect().top/h;if(t>0)s=i-1+Math.min(1,t)}return s};
+const mid=()=>{if(!touch)return;let b=null,d=1e9;items.forEach(a=>{const r=a.getBoundingClientRect(),k=Math.abs(r.top+r.height/2-innerHeight/2);if(k<d){d=k;b=a}});items.forEach(a=>a.classList.toggle('on',a===b))};
+const paint=(s)=>{const i=Math.min(6,s|0),f=s-i;document.body.style.backgroundColor=`rgb(${pal[i][0].map((v,k)=>Math.round(255*(v+(pal[i+1][0][k]-v)*f)))})`;return[i,f]};
+if(!gl){addEventListener('scroll',()=>{paint(where());mid()},{passive:true})}else{
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,`precision highp float;attribute vec4 a,b;attribute vec2 r;
+uniform vec4 pa,pb,oa,ob;uniform vec3 ca,cb,ha,hb;uniform vec2 lit,gap,mouse;uniform float f,t,asp,px,wa;varying vec4 col;
+vec3 place(vec4 p,vec4 q,vec4 o,float g){vec3 v=p.xyz;if(p.w>0.)v.x+=g;float c=cos(q.y),s=sin(q.y);v=vec3(v.x*c+v.z*s,v.y,v.z*c-v.x*s);c=cos(q.x);s=sin(q.x);v=vec3(v.x,v.y*c-v.z*s,v.y*s+v.z*c);return v*o.z+vec3(o.xy,0.);}
+vec4 tint(float w,vec3 c,vec3 h,float l){if(w<=0.)return vec4(c,.62);return w<=l?vec4(h,1.):vec4(mix(c,h,.35),.34);}
+void main(){vec4 A=a;A.y+=wa*(sin(a.x*.8+t*.7)*.12+sin(a.z*.7-t*.9)*.12);
+float e=smoothstep(0.,1.,clamp(f*1.5-r.x*.5,0.,1.)),m=e*(1.-e)*4.;
+vec3 p=mix(place(A,pa,oa,gap.x),place(b,pb,ob,gap.y),e);
+float k=r.y*6.283+t*.4;p+=m*vec3(cos(k),sin(k*1.3),sin(k))*(.25+.75*r.x);
+p+=.012*vec3(sin(t+k*9.),cos(t*1.1+k*7.),0.);
+float z=5.6-p.z;vec2 q=p.xy*2.05/z;q.x/=asp;
+vec2 d=(q-mouse)*vec2(asp,1.);float g=exp(-dot(d,d)*16.);q+=normalize(d+.0001)*vec2(1./asp,1.)*g*.1;
+gl_Position=vec4(z<.3?vec2(9.):q,0.,1.);
+col=mix(tint(a.w,ca,ha,lit.x),tint(b.w,cb,hb,lit.y),e);float hot=step(.95,col.a);
+col.a*=mix(clamp(1.7-z*.13,.12,1.),clamp(1.5-z*.055,.3,1.),wa*(1.-e));col.rgb+=g*.35;gl_PointSize=clamp(px*(1.+hot*.55+r.x*.5)*(5.6+wa*4.*(1.-e))/z,1.,px*5.);}`));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec4 col;void main(){float d=length(gl_PointCoord-.5);float k=smoothstep(.5,.28,d)*col.a;gl_FragColor=vec4(col.rgb*k,k*.55);}`));
+gl.linkProgram(pr);gl.useProgram(pr);
+const U=n=>gl.getUniformLocation(pr,n),u={};'pa pb oa ob ca cb ha hb lit gap mouse f t asp px wa'.split(' ').forEach(n=>u[n]=U(n));
+const buf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b};
+const vb=shapes.map(buf),rb=buf(Float32Array.from({length:N*2},R)),at=n=>gl.getAttribLocation(pr,n),bind=(b,l,n)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0)};
+bind(rb,at('r'),2);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+let W=0,H=0,dpr=1,s=where(),m=[9,9],mt=[9,9],run=0;
+const size=()=>{const c=gl.canvas,w=c.clientWidth,h=c.clientHeight;dpr=Math.min(devicePixelRatio||1,small?2:1.6);if(w*dpr===W&&h*dpr===H)return;c.width=W=w*dpr|0;c.height=H=h*dpr|0;gl.viewport(0,0,W,H)};
+const at3=(i,t)=>{const p=pose[i],wide=W/H>1.05,free=i===0;return[[p[0],p[1]*t+Math.sin(t*.45)*p[2]+(i===6?.6:0),0,0],free?[0,0,1,0]:i===7?[0,wide?1.05:.75,wide?1:Math.min(.8,W/H*1.25),0]:wide?[Math.min(2.3,W/H*1.27),0,p[3],0]:[0,1.08,p[3]*Math.min(.68,W/H*1.18),0]]};
+const draw=ms=>{size();const t=calm?0:ms/1000,goal=where();s=calm?goal:s+(goal-s)*.14;if(Math.abs(goal-s)<.0005)s=goal;
+ const[i,f]=paint(s),A=at3(i,t),B=at3(i+1,t);
+ lit.forEach((v,k)=>litNow[k]+=(v-litNow[k])*(calm?1:.09));gapNow+=(gap-gapNow)*(calm?1:.06);
+ const L=k=>k===3?.17+1.2*Math.min(1,Math.max(0,-secs[3].getBoundingClientRect().top/(innerHeight*.6))):litNow[k]+(litNow[k]>.001?.0005:0);
+ m=m.map((v,k)=>v+(mt[k]-v)*.12);
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);bind(vb[i],at('a'),4);bind(vb[i+1],at('b'),4);
+ gl.uniform4fv(u.pa,A[0]);gl.uniform4fv(u.pb,B[0]);gl.uniform4fv(u.oa,A[1]);gl.uniform4fv(u.ob,B[1]);
+ gl.uniform3fv(u.ca,pal[i][1]);gl.uniform3fv(u.cb,pal[i+1][1]);gl.uniform3fv(u.ha,pal[i][2]);gl.uniform3fv(u.hb,pal[i+1][2]);
+ gl.uniform2f(u.lit,L(i),L(i+1));gl.uniform2f(u.gap,i===5?gapNow*1.5-.5:0,i===4?gapNow*1.5-.5:0);gl.uniform2fv(u.mouse,m);
+ gl.uniform1f(u.f,f);gl.uniform1f(u.t,t);gl.uniform1f(u.asp,W/H);gl.uniform1f(u.px,(small?1.55:1.75)*dpr);gl.uniform1f(u.wa,i===0?1:0);
+ gl.drawArrays(gl.POINTS,0,N)};
+const loop=ms=>{draw(ms);run=calm||document.hidden?0:requestAnimationFrame(loop)};
+kick=()=>{if(!run)run=requestAnimationFrame(loop)};kick();
+addEventListener('scroll',()=>{mid();kick()},{passive:true});addEventListener('resize',kick);document.addEventListener('visibilitychange',kick);
+addEventListener('pointermove',e=>{const n=[e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2];if(mt[0]>5)m=[...n];mt=n;kick()},{passive:true});
+document.addEventListener('pointerleave',()=>mt=[9,9]);
+gl.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(run);gl.canvas.remove()});
+}
+let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;fit()}});mid();
 }</script></body></html>
