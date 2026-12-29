@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Katelyn McCullough</title>
+<meta name="claude:search" content="Personal portfolio website for a data science student. Shows a portrait, featured projects with small charts, work experience, skills, leadership and contact links, in cherry red, blush and white with serif headings. Also: online resume, CV site, developer portfolio.">
+<meta name="description" content="Data science student at Florida Polytechnic University. Projects in Python, SQL and R, and business tools built at Publix.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600&display=swap">
+<style>
+:root{--red:#a91939;--deep:#83122d;--blush:#f6e5e8;--ink:#271b20;--soft:#66535a;--line:#dcb4bf}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,46px);margin-bottom:32px}h3{font-size:clamp(25px,3.4vw,33px)}p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.band{padding:clamp(48px,7vw,88px) max(20px,calc((100vw - 1160px)/2))}.blush{background:var(--blush)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 22px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid currentColor}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:min(700px,94vh)}
+.hero>div{display:flex;flex-direction:column;padding:22px 40px 48px max(20px,calc((100vw - 1160px)/2))}
+.hero nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:auto}.hero nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}.hero nav a:hover{text-decoration:underline}
+h1{font-size:clamp(44px,7.2vw,84px);line-height:1;margin:48px 0 20px}.hero p{font-size:19px;max-width:40ch}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.fill{background:#fff;color:var(--red);border-color:#fff}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero>div{padding:12px 20px 36px}h1{margin-top:28px}.hero img{height:112vw;max-height:520px;order:-1;object-position:50% 40%}}
+</style>
+<header class="hero"><div>
+<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<h1>Katelyn McCullough</h1>
+<p>Data science student at Florida Polytechnic University. I build models, data tools and the apps people use them in. I’m looking for a summer 2027 internship.</p>
+<div class="go"><a class="btn fill" href="#projects">See my projects</a><a class="btn" href="Katelyn_McCullough_Resume.pdf">Résumé (PDF)</a></div>
+</div><img src="headshot.jpg" alt="Portrait of Katelyn McCullough in a dark blazer" width="900" height="1120"></header>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:center;padding:40px 0;border-top:1px solid var(--line)}
+.proj p{margin:14px 0}.tech{color:var(--red);font-weight:500;font-size:15px}.proj a{color:var(--red);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+figure{margin:0;background:var(--blush);padding:clamp(20px,3vw,32px);border-radius:6px}figcaption{font-size:15px;color:var(--soft);margin-top:16px}
+.big{font:600 clamp(40px,6vw,60px)/1 "Playfair Display",Georgia,serif;color:var(--red);display:block}
+.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-top:20px}.dots i{aspect-ratio:1;border-radius:50%;border:2px solid var(--red)}.dots .on{background:var(--red)}
+.bar{margin:0 0 14px}.bar span{display:flex;justify-content:space-between;gap:12px;font-size:15px}.bar i{display:block;height:20px;background:var(--red);margin-top:4px;min-width:2px}
+.step{display:grid;gap:8px;margin:0;padding:0;list-style:none}.step li{background:#fff;padding:12px 16px;border-radius:4px}.step b{display:block;color:var(--red)}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;border-top:1px solid var(--line);padding-top:40px}.more h3{font-size:25px}.more p{margin:10px 0}.more a{color:var(--red);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){.proj,.more{grid-template-columns:1fr}}
+</style>
+<main><section class="band" id="projects"><h2>Projects</h2>
+
+<article class="proj"><div><h3>ASTRA: planning checks after a hurricane</h3>
+<p>After a storm, there are more hospitals, bridges and services to check than aircraft to check them. ASTRA uses Gemini to find public sites and keep the source for each, then optimization to compare ways of assigning a limited fleet.</p>
+<p>I built it for Florida Poly’s AI Hackathon and deployed it on Google Cloud Run. It is a research simulation, not operational guidance.</p>
+<p class="tech">Python, SciPy, Gemini, Google Cloud</p><a href="https://github.com/katelynmccullough/astra">View ASTRA on GitHub</a></div>
+<figure><span class="big">11 of 23</span>sites covered by the example fleet<div class="dots" id="dots" aria-hidden="true"></div><figcaption>One recorded Hurricane Milton replay. The model estimated 4 more aircraft to cover all 23.</figcaption></figure></article>
+
+<article class="proj"><div><h3>When 88% accuracy means nothing</h3>
+<p>I compared four models on 200,000+ records from the Global Terrorism Database. Logistic regression scored 88% accuracy without finding a single case of the rarer outcome.</p>
+<p>Balancing the classes made the models far more useful, at the cost of overall accuracy and more false alarms.</p>
+<p class="tech">R, XGBoost, random forest</p><a href="https://github.com/katelynmccullough/global-terrorism-data-analysis">View the analysis on GitHub</a></div>
+<figure><div id="bars"></div><figcaption>Share of the rarer outcome (unsuccessful attacks) each model found in the test data.</figcaption></figure></article>
+
+<article class="proj"><div><h3>Riskle: a prediction game for Wordle</h3>
+<p>Friends use fictional coins to predict how their Wordle will go. It runs as a Chrome side panel with a web dashboard for leagues and history.</p>
+<p>The core of it is the database: every coin movement is recorded in a ledger, and players can only see their own leagues.</p>
+<p class="tech">SQL, PostgreSQL, TypeScript, Next.js</p><a href="https://github.com/katelynmccullough/riskle">View Riskle on GitHub</a></div>
+<figure><ol class="step"><li><b>Predict</b>The server sets the odds and holds the coins</li><li><b>Play</b>The extension reads progress, not guesses</li><li><b>Settle</b>PostgreSQL updates the ledger in one transaction</li></ol></figure></article>
+
+<div class="more"><article><h3>Constructing “You”</h3><p>How do people, ChatGPT and Gemini describe the reader when they continue the same story? A Python text-analysis pipeline covering 30 chapters and 73,217 words. The results are exploratory.</p><p class="tech">Python, pandas, NLP</p><a href="https://github.com/katelynmccullough/constructing-you">View on GitHub</a></article>
+<article><h3>State sponsorship and lethality</h3><p>An econometric study of 395 organizations. A strong raw association was no longer statistically significant after adjusting for how the organizations differ.</p><p class="tech">R, regression, matching</p><a href="https://github.com/katelynmccullough/state-sponsorship-terrorism-lethality">View on GitHub</a></article></div>
+</section>
+
+<style>
+.jobs{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px 64px}.jobs dl{margin:0}.jobs dt{font-weight:700;font-size:19px}.jobs dd{margin:4px 0 24px;max-width:62ch}.when{color:var(--soft);margin-top:8px}
+@media(max-width:760px){.jobs{grid-template-columns:1fr}}
+</style>
+<section class="band blush" id="experience"><h2>Experience</h2><div class="jobs"><div><h3>Publix Super Markets</h3><p class="when">Facilities Technical Specialist, Student<br>August 2026 to present</p><p class="when">Facilities Technical Specialist Intern<br>May to July 2026</p><p class="when">With Publix since July 2023, starting in stores</p></div>
+<dl><dt>Store remodel and project reference tool</dt><dd>A Power Apps tool that brings remodel and project data for hundreds of stores into one searchable place, using Dataverse, SharePoint and Excel.</dd>
+<dt>Automated reporting</dt><dd>Power BI dashboards that automate executive reporting on the remodel pipeline and survey results.</dd>
+<dt>Workflow automation</dt><dd>Replaced a Smartsheet process with automated approvals, permissions and notifications. I was selected to demonstrate it to the President of Publix.</dd></dl></div></section>
+
+<style>.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}.cols h3{font-size:24px;margin-bottom:12px}.cols p+p{margin-top:10px}@media(max-width:760px){.cols{grid-template-columns:1fr}}</style>
+<section class="band" id="about"><h2>About</h2><div class="cols">
+<div><h3>Education</h3><p><b>Florida Polytechnic University</b><br>B.S. Data Science, May 2028</p><p><b>Polk State College</b><br>A.S. Accounting Technology, December 2026</p></div>
+<div><h3>Skills</h3><p><b>Languages:</b> Python, R, SQL, TypeScript, JavaScript, C, C++, Java</p><p><b>Business tools:</b> Power BI, Power Apps, Power Automate, Dataverse, SharePoint</p><p><b>Methods:</b> machine learning, econometrics, optimization</p></div>
+<div><h3>Leadership</h3><p><b>Girls Who Code</b><br>Founding President, since fall 2026</p><p><b>Debate Club, Florida Poly</b><br>Founding President, since fall 2026</p><p><b>Civil Air Patrol</b><br>Cadet Commander, 2023</p></div></div></section></main>
+
+<style>footer{background:var(--deep);color:#fff}footer p{font-size:19px;margin-bottom:24px}footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 32px}footer li a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;overflow-wrap:anywhere}</style>
+<footer class="band" id="contact"><h2 style="margin-bottom:14px">Get in touch</h2><p>I’m open to internships in data science, analytics and business intelligence.</p><ul><li><a href="mailto:mcculloughkatelyn09@gmail.com">mcculloughkatelyn09@gmail.com</a></li><li><a href="https://www.linkedin.com/in/katelynmccullough09">LinkedIn</a></li><li><a href="https://github.com/katelynmccullough">GitHub</a></li><li><a href="https://katelynmccullough.github.io/katelyncodes/">Katelyn Codes</a></li></ul></footer>
+<script>{
+document.getElementById('dots').innerHTML=Array.from({length:23},(_,i)=>`<i class="${i<11?'on':''}"></i>`).join('');
+document.getElementById('bars').innerHTML=[['Logistic regression',0],['Random forest',10.5],['Balanced random forest',42.1],['Class-weighted XGBoost',65.9]].map(([n,v])=>`<div class="bar"><span>${n}<b>${v}%</b></span><i style="width:${v}%"></i></div>`).join('');
+}</script></body></html>
